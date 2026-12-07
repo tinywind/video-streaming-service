@@ -108,6 +108,15 @@ Spring Boot's parent POM manages the platform dependencies and Maven plugins.
 The [project POM](pom.xml) specifies the Spring Boot version and the versions of
 the WebJars and CSV library used by the application.
 
+Verification is split into a fast push gate and a full verification target,
+capping concurrency (`VERIFY_WORKERS`) to roughly half the host CPU cores:
+
+```bash
+make verify-push  # player-controls JS unit tests + Java compile & non-integration unit tests (no Tomcat/H2/WAR)
+make verify-full  # player-controls JS unit tests + mvn clean verify (embedded Tomcat/H2 integration suite + WAR)
+make verify       # alias of verify-full
+```
+
 CI verifies the executable WAR on JDK 17 with Maven 3.10.0 and runs the player control tests
 with `node --test src/test/js/player-controls.test.mjs` (Node.js 20+). If your IDE cannot
 compile Lombok annotations, check its Lombok and annotation-processing support.

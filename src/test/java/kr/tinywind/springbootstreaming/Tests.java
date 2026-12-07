@@ -12,6 +12,7 @@ import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
@@ -44,6 +45,7 @@ import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("integration")
 public class Tests {
     private static final byte[] MOVIE = "0123456789abcdefghijklmnopqrstuv".getBytes(StandardCharsets.UTF_8);
     private static final String HTML_NAME = "<img src=x onerror=window.videoFixture=1>.mp4";
